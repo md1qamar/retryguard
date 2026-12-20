@@ -1,0 +1,104 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 360" width="1200" height="360" role="img" aria-label="RetryGuard — 3 Retries x 3 SDK Retries = 9 Requests">
+  <defs>
+    <linearGradient id="bg" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#070B14" />
+      <stop offset="55%" stop-color="#0E1729" />
+      <stop offset="100%" stop-color="#140D1B" />
+    </linearGradient>
+    <linearGradient id="top-bar" x1="0%" y1="0%" x2="200%" y2="0%">
+      <stop offset="0%" stop-color="#EF4444" />
+      <stop offset="30%" stop-color="#F97316" />
+      <stop offset="60%" stop-color="#10B981" />
+      <stop offset="85%" stop-color="#38BDF8" />
+      <stop offset="100%" stop-color="#EF4444" />
+      <animateTransform attributeName="gradientTransform" type="translate" from="-1 0" to="0 0" dur="6s" repeatCount="indefinite" />
+    </linearGradient>
+    <radialGradient id="glow-red" cx="18%" cy="24%" r="48%">
+      <stop offset="0%" stop-color="#EF4444" stop-opacity="0.20" />
+      <stop offset="100%" stop-color="#EF4444" stop-opacity="0" />
+    </radialGradient>
+    <radialGradient id="glow-emerald" cx="82%" cy="76%" r="50%">
+      <stop offset="0%" stop-color="#10B981" stop-opacity="0.20" />
+      <stop offset="100%" stop-color="#10B981" stop-opacity="0" />
+    </radialGradient>
+    <pattern id="grid" width="40" height="40" patternUnits="userSpaceOnUse">
+      <path d="M 40 0 L 0 0 0 40" fill="none" stroke="#1E293B" stroke-width="1" opacity="0.45" />
+    </pattern>
+    <clipPath id="clip">
+      <rect width="1200" height="360" rx="18" />
+    </clipPath>
+  </defs>
+
+  <g clip-path="url(#clip)">
+    <rect width="1200" height="360" fill="url(#bg)" />
+    <rect width="1200" height="360" fill="url(#grid)" />
+    <rect width="1200" height="360" fill="url(#glow-red)" />
+    <rect width="1200" height="360" fill="url(#glow-emerald)" />
+    <rect width="1200" height="5" fill="url(#top-bar)" />
+
+    <!-- Left Brand & Headline -->
+    <g transform="translate(54, 48)">
+      <rect x="0" y="0" width="152" height="28" rx="14" fill="#1E293B" stroke="#334155" stroke-width="1" />
+      <circle cx="18" cy="14" r="5" fill="#10B981" />
+      <text x="32" y="19" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="12" font-weight="700" fill="#E2E8F0" letter-spacing="1.2">RETRYGUARD</text>
+
+      <text x="0" y="72" font-family="ui-sans-serif, system-ui, -apple-system, Segoe UI, sans-serif" font-size="38" font-weight="800" fill="#F8FAFC">
+        3 Retries × 3 SDK Retries
+      </text>
+      <text x="0" y="116" font-family="ui-sans-serif, system-ui, -apple-system, Segoe UI, sans-serif" font-size="38" font-weight="800" fill="#F97316">
+        = 9 Hidden Requests.
+      </text>
+
+      <text x="0" y="156" font-family="ui-sans-serif, system-ui, -apple-system, Segoe UI, sans-serif" font-size="16" fill="#94A3B8">
+        Zero-LLM static auditor, AST auto-patcher &amp; live HTTP/SSE chaos probe
+      </text>
+      <text x="0" y="180" font-family="ui-sans-serif, system-ui, -apple-system, Segoe UI, sans-serif" font-size="16" fill="#94A3B8">
+        for TypeScript, JavaScript, and Python AI/API codebases.
+      </text>
+
+      <!-- Pill Tags -->
+      <g transform="translate(0, 214)">
+        <rect x="0" y="0" width="128" height="30" rx="8" fill="#0F172A" stroke="#334155" />
+        <text x="14" y="20" font-family="ui-monospace, monospace" font-size="12" fill="#38BDF8">RG001–RG010</text>
+
+        <rect x="140" y="0" width="138" height="30" rx="8" fill="#0F172A" stroke="#334155" />
+        <text x="154" y="20" font-family="ui-monospace, monospace" font-size="12" fill="#A78BFA">TS AST + Python</text>
+
+        <rect x="290" y="0" width="146" height="30" rx="8" fill="#0F172A" stroke="#334155" />
+        <text x="304" y="20" font-family="ui-monospace, monospace" font-size="12" fill="#10B981">100% Local CLI</text>
+      </g>
+    </g>
+
+    <!-- Right Before/After Comparison Card -->
+    <g transform="translate(650, 40)">
+      <rect x="0" y="0" width="496" height="280" rx="14" fill="#0B1220" stroke="#1E293B" stroke-width="1.5" />
+
+      <!-- Window dots -->
+      <circle cx="22" cy="20" r="5" fill="#EF4444" />
+      <circle cx="38" cy="20" r="5" fill="#F59E0B" />
+      <circle cx="54" cy="20" r="5" fill="#10B981" />
+      <text x="74" y="24" font-family="ui-monospace, monospace" font-size="11" fill="#64748B">retryguard demo — live verification</text>
+      <line x1="0" y1="38" x2="496" y2="38" stroke="#1E293B" />
+
+      <!-- Vulnerable Block -->
+      <g transform="translate(20, 54)">
+        <rect x="0" y="0" width="456" height="92" rx="10" fill="#1B1018" stroke="#7F1D1D" stroke-width="1" />
+        <rect x="14" y="12" width="94" height="20" rx="4" fill="#7F1D1D" />
+        <text x="23" y="26" font-family="ui-monospace, monospace" font-size="11" font-weight="700" fill="#FCA5A5">VULNERABLE</text>
+        <text x="342" y="26" font-family="ui-monospace, monospace" font-size="12" font-weight="700" fill="#EF4444">Score: 4/100</text>
+        <text x="14" y="54" font-family="ui-monospace, monospace" font-size="12" fill="#E2E8F0">tenacity(3) → OpenAI(3) = 9x amplification</text>
+        <text x="14" y="74" font-family="ui-monospace, monospace" font-size="12" fill="#FCA5A5">p-retry(3) → OpenAI(3) | Unkeyed POST | Span leak</text>
+      </g>
+
+      <!-- Hardened Block -->
+      <g transform="translate(20, 162)">
+        <rect x="0" y="0" width="456" height="98" rx="10" fill="#0B1F1B" stroke="#065F46" stroke-width="1" />
+        <rect x="14" y="12" width="84" height="20" rx="4" fill="#065F46" />
+        <text x="23" y="26" font-family="ui-monospace, monospace" font-size="11" font-weight="700" fill="#6EE7B7">HARDENED</text>
+        <text x="326" y="26" font-family="ui-monospace, monospace" font-size="12" font-weight="700" fill="#10B981">Score: 100/100</text>
+        <text x="14" y="54" font-family="ui-monospace, monospace" font-size="12" fill="#E2E8F0">OpenAI(max_retries=0) + jitter + Idempotency-Key</text>
+        <text x="14" y="74" font-family="ui-monospace, monospace" font-size="12" fill="#6EE7B7">70% fewer requests · 0 dup mutations · PASS</text>
+      </g>
+    </g>
+  </g>
+</svg>

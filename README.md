@@ -1,10 +1,20 @@
-# RetryGuard
+<div align="center">
+
+<img src="./assets/hero.svg" width="100%" alt="RetryGuard — 3 Retries x 3 SDK Retries = 9 Hidden Requests" />
+
+<br />
+
+[![CI](https://img.shields.io/github/actions/workflow/status/md1qamar/retryguard/ci.yml?branch=main&style=for-the-badge&logo=githubactions&logoColor=white&label=CI)](https://github.com/md1qamar/retryguard/actions/workflows/ci.yml)
+[![License: MIT](https://img.shields.io/badge/LICENSE-MIT-0B1220?style=for-the-badge&labelColor=1E293B&color=38BDF8)](./LICENSE)
+[![Zero Paid APIs](https://img.shields.io/badge/PAID%20APIS-ZERO%20%28100%25%20LOCAL%29-0B1220?style=for-the-badge&labelColor=065F46&color=10B981)](#why-retryguard)
+[![TypeScript + Python](https://img.shields.io/badge/LANGUAGES-TS%20%2B%20JS%20%2B%20PYTHON-0B1220?style=for-the-badge&logo=typescript&logoColor=white&labelColor=1E293B&color=3178C6)](#architecture)
+[![Node](https://img.shields.io/badge/NODE-%3E%3D20-0B1220?style=for-the-badge&logo=nodedotjs&logoColor=white&labelColor=1E293B&color=339933)](#quick-start)
 
 **Zero-LLM retry-amplification, idempotency, and stream-span resilience auditor for TypeScript, JavaScript, and Python codebases.**
 
-[![CI](https://github.com/md1qamar/retryguard/actions/workflows/ci.yml/badge.svg)](https://github.com/md1qamar/retryguard/actions/workflows/ci.yml)
-[![License: MIT](https://img.shields.io/badge/License-MIT-blue.svg)](./LICENSE)
-[![Zero Paid APIs](https://img.shields.io/badge/Paid%20APIs-Zero%20(100%25%20Local)-10b981)](#why-retryguard)
+[Why RetryGuard?](#why-retryguard) · [Quick Start](#quick-start) · [Live Chaos Probe](#verified-live-probe--chaos-simulation-output) · [Rules (RG001–RG010)](#rules-rg001--rg010) · [Architecture](#architecture) · [CI Integration](#ci-integration-github-actions--sarif)
+
+</div>
 
 ---
 
@@ -45,7 +55,14 @@ node dist/cli.js fix /path/to/repo --apply
 
 ## Verified Live Probe & Chaos Simulation Output
 
+<div align="center">
+  <img src="./assets/chaos-probe.svg" width="100%" alt="RetryGuard Live Loopback HTTP and SSE Chaos Probe Benchmarks" />
+</div>
+
 Running `node dist/cli.js probe` spins up an ephemeral loopback `127.0.0.1` HTTP & SSE fault-injection server and executes real `fetch` calls comparing vulnerable vs hardened retry stacks:
+
+<details>
+<summary><b>View raw verified output from <code>node dist/cli.js probe</code> and <code>node dist/cli.js sim</code></b></summary>
 
 ```text
 === RetryGuard Live Local HTTP Chaos Probe ===
@@ -69,8 +86,6 @@ Probe Verdict   : VERIFIED
   Result     : Broken wrapper closed span prematurely in 0ms (threw=true); hardened generator closed span in finally as "closed-with-error".
 ```
 
-Running `node dist/cli.js sim` evaluates 5 deterministic resilience scenarios (`outer=3 x inner=3`, `workers=10`, `$0.02/call`):
-
 ```text
 === RetryGuard Chaos Simulation ===
 Profile : outer=3 x inner=3 (9x) | workers=10 | cost=$0.020/call
@@ -87,6 +102,8 @@ Totals  : 120 vuln requests ($2.40) -> 36 hardened requests ($0.72) | 70% reduct
 [timeout-inversion-idempotency] Timeout Inversion & Unkeyed POST Mutation
   Impact     : 88.9% fewer requests — Propagating AbortSignal eliminates 8 zombie requests; Idempotency-Key eliminates duplicate mutations.
 ```
+
+</details>
 
 ---
 
@@ -109,16 +126,9 @@ Totals  : 120 vuln requests ($2.40) -> 36 hardened requests ($0.72) | 70% reduct
 
 ## Architecture
 
-```mermaid
-flowchart LR
-  A["TS/JS Files (TypeScript Compiler AST)"] --> C["Cross-File Call Graph & Amplification Solver"]
-  B["Python Files (Indentation & Token Scanner)"] --> C
-  D["SDK Retry Catalog (OpenAI, Anthropic, AWS, got, ky, tenacity, backoff)"] --> C
-  C --> E["Rule Engine (RG001-RG010) & Resilience Scorer"]
-  E --> F["AST Auto-Patcher (maxRetries: 0 / randomize: true)"]
-  E --> G["Reporters (Terminal, JSON, Markdown, SARIF 2.1.0, HTML)"]
-  H["Loopback HTTP/SSE Chaos Server & Simulator"] --> G
-```
+<div align="center">
+  <img src="./assets/architecture.svg" width="100%" alt="RetryGuard 4-Stage Static and Chaos Verification Pipeline" />
+</div>
 
 ### Core Modules
 

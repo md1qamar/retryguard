@@ -1,0 +1,100 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 410" width="1200" height="410" role="img" aria-label="RetryGuard Live Loopback HTTP &amp; SSE Chaos Probe Results">
+  <defs>
+    <linearGradient id="cbg" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#070B14" />
+      <stop offset="100%" stop-color="#0F172A" />
+    </linearGradient>
+    <clipPath id="cclip">
+      <rect width="1200" height="410" rx="16" />
+    </clipPath>
+  </defs>
+
+  <g clip-path="url(#cclip)">
+    <rect width="1200" height="410" fill="url(#cbg)" />
+    <rect x="0.75" y="0.75" width="1198.5" height="408.5" rx="16" fill="none" stroke="#1E293B" stroke-width="1.5" />
+
+    <!-- Header -->
+    <text x="36" y="42" font-family="ui-sans-serif, system-ui, sans-serif" font-size="20" font-weight="800" fill="#F8FAFC">
+      Live Loopback HTTP &amp; SSE Chaos Probe + Simulation Benchmarks
+    </text>
+    <text x="36" y="64" font-family="ui-monospace, monospace" font-size="12" fill="#94A3B8">
+      node dist/cli.js probe &amp; sim — 100% local 127.0.0.1 fault injection · 120 vuln reqs ($2.40) → 36 hardened reqs ($0.72)
+    </text>
+
+    <!-- Row 1: Compound 503 -->
+    <g transform="translate(36, 92)">
+      <rect width="1128" height="54" rx="10" fill="#0B1220" stroke="#1E293B" />
+      <text x="18" y="24" font-family="ui-sans-serif, system-ui, sans-serif" font-size="14" font-weight="700" fill="#E2E8F0">1. Compound 503 Storm (3 outer × 3 SDK)</text>
+      <text x="18" y="42" font-family="ui-monospace, monospace" font-size="11" fill="#64748B">POST /v1/chat/completions → 503 Service Unavailable</text>
+
+      <!-- Vuln bar -->
+      <rect x="440" y="16" width="360" height="22" rx="6" fill="#7F1D1D" />
+      <text x="452" y="31" font-family="ui-monospace, monospace" font-size="11" font-weight="700" fill="#FCA5A5">Vulnerable: 9 HTTP requests</text>
+
+      <!-- Hardened bar -->
+      <rect x="816" y="16" width="140" height="22" rx="6" fill="#065F46" />
+      <text x="826" y="31" font-family="ui-monospace, monospace" font-size="11" font-weight="700" fill="#6EE7B7">Hardened: 3 reqs</text>
+
+      <text x="980" y="32" font-family="ui-monospace, monospace" font-size="13" font-weight="700" fill="#10B981">-66.7%</text>
+    </g>
+
+    <!-- Row 2: Poison 400 -->
+    <g transform="translate(36, 156)">
+      <rect width="1128" height="54" rx="10" fill="#0B1220" stroke="#1E293B" />
+      <text x="18" y="24" font-family="ui-sans-serif, system-ui, sans-serif" font-size="14" font-weight="700" fill="#E2E8F0">2. Deterministic 400 Bad Request</text>
+      <text x="18" y="42" font-family="ui-monospace, monospace" font-size="11" fill="#64748B">Blind catch-all retry vs fail-fast 4xx AbortError</text>
+
+      <rect x="440" y="16" width="360" height="22" rx="6" fill="#7F1D1D" />
+      <text x="452" y="31" font-family="ui-monospace, monospace" font-size="11" font-weight="700" fill="#FCA5A5">Vulnerable: 9 sim / 3 live blind reqs</text>
+
+      <rect x="816" y="16" width="140" height="22" rx="6" fill="#065F46" />
+      <text x="826" y="31" font-family="ui-monospace, monospace" font-size="11" font-weight="700" fill="#6EE7B7">Hardened: 1 req</text>
+
+      <text x="980" y="32" font-family="ui-monospace, monospace" font-size="13" font-weight="700" fill="#10B981">-88.9%</text>
+    </g>
+
+    <!-- Row 3: Thundering Herd -->
+    <g transform="translate(36, 220)">
+      <rect width="1128" height="54" rx="10" fill="#0B1220" stroke="#1E293B" />
+      <text x="18" y="24" font-family="ui-sans-serif, system-ui, sans-serif" font-size="14" font-weight="700" fill="#E2E8F0">3. 10-Worker Thundering Herd</text>
+      <text x="18" y="42" font-family="ui-monospace, monospace" font-size="11" fill="#64748B">Fixed exponential backoff vs full randomized jitter</text>
+
+      <rect x="440" y="16" width="360" height="22" rx="6" fill="#7F1D1D" />
+      <text x="452" y="31" font-family="ui-monospace, monospace" font-size="11" font-weight="700" fill="#FCA5A5">Vulnerable: 100% collision (90 reqs)</text>
+
+      <rect x="816" y="16" width="140" height="22" rx="6" fill="#065F46" />
+      <text x="826" y="31" font-family="ui-monospace, monospace" font-size="11" font-weight="700" fill="#6EE7B7">10% (30 reqs)</text>
+
+      <text x="980" y="32" font-family="ui-monospace, monospace" font-size="13" font-weight="700" fill="#10B981">-90% coll.</text>
+    </g>
+
+    <!-- Row 4: Idempotency POST -->
+    <g transform="translate(36, 284)">
+      <rect width="1128" height="54" rx="10" fill="#0B1220" stroke="#1E293B" />
+      <text x="18" y="24" font-family="ui-sans-serif, system-ui, sans-serif" font-size="14" font-weight="700" fill="#E2E8F0">4. Unkeyed POST /v1/charges</text>
+      <text x="18" y="42" font-family="ui-monospace, monospace" font-size="11" fill="#64748B">502 timeout after commit without vs with Idempotency-Key</text>
+
+      <rect x="440" y="16" width="360" height="22" rx="6" fill="#7F1D1D" />
+      <text x="452" y="31" font-family="ui-monospace, monospace" font-size="11" font-weight="700" fill="#FCA5A5">Vulnerable: 2 duplicate charges committed</text>
+
+      <rect x="816" y="16" width="140" height="22" rx="6" fill="#065F46" />
+      <text x="826" y="31" font-family="ui-monospace, monospace" font-size="11" font-weight="700" fill="#6EE7B7">1 charge (dedup)</text>
+
+      <text x="980" y="32" font-family="ui-monospace, monospace" font-size="13" font-weight="700" fill="#10B981">0 dups</text>
+    </g>
+
+    <!-- Row 5: SSE Stream Span -->
+    <g transform="translate(36, 348)">
+      <rect width="1128" height="46" rx="10" fill="#0B1220" stroke="#1E293B" />
+      <text x="18" y="28" font-family="ui-sans-serif, system-ui, sans-serif" font-size="14" font-weight="700" fill="#E2E8F0">5. SSE Mid-Stream Crash Span Integrity</text>
+
+      <rect x="440" y="12" width="360" height="22" rx="6" fill="#7F1D1D" />
+      <text x="452" y="27" font-family="ui-monospace, monospace" font-size="11" font-weight="700" fill="#FCA5A5">Vulnerable: span closed in 0ms before throw</text>
+
+      <rect x="816" y="12" width="180" height="22" rx="6" fill="#065F46" />
+      <text x="826" y="27" font-family="ui-monospace, monospace" font-size="11" font-weight="700" fill="#6EE7B7">closed-with-error</text>
+
+      <text x="1020" y="28" font-family="ui-monospace, monospace" font-size="13" font-weight="700" fill="#38BDF8">VERIFIED</text>
+    </g>
+  </g>
+</svg>
